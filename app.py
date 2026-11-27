@@ -1,9 +1,13 @@
 import streamlit as st
-st.sidebar.title("Filters")
+import pandas as pd
 
-subject = st.sidebar.selectbox(
-    "Choose a subject",
-    ["Maths", "Science", "English"]
-)
+data = {
+    "Student": ["Arun", "Bala", "Charan", "David"],
+    "Maths": [85, 90, 78, 92],
+    "Science": [88, 76, 95, 89]
+}
 
-st.write("Selected subject:", subject)
+df = pd.DataFrame(data)
+
+st.subheader("Student Marks")
+st.dataframe(df)
